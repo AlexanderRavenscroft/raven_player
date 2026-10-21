@@ -16,6 +16,9 @@
   </p>
 </div>
 
+<br>
+<img src="docs/assets/readme-banner.png" alt="Raven Player audiobook app banner" width="100%">
+
 <details>
 	<summary>Table of Contents</summary>
 	<ol>
