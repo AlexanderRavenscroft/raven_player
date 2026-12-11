@@ -15,8 +15,10 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+        }
     }
 
     defaultConfig {
@@ -37,8 +39,8 @@ android {
         }
     }
     dependencies {
-	    implementation("androidx.documentfile:documentfile:1.0.1")
-    }   
+        implementation("androidx.documentfile:documentfile:1.0.1")
+    }
 }
 
 flutter {
