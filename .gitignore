@@ -54,16 +54,17 @@ android/app/google-services.json
 *.freezed.dart
 *.mocks.dart
 
-# Symbolication related
+#? Symbolication related
 app.*.symbols
 
-# Obfuscation related
+#? Obfuscation related
 app.*.map.json
 
-# Android Studio will place build artifacts here
+#? Android Studio will place build artifacts here
 /android/app/debug
 /android/app/profile
 /android/app/release
 
-# Flutter Demon user preferences (not tracked)
+#? Flutter Demon user preferences (not tracked)
+.fdemon
 .fdemon/settings.local.toml
