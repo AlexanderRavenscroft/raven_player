@@ -25,12 +25,10 @@ class StartupAudiobookResolver {
   final AudiobookAvailabilityChecker _availabilityChecker;
 
   const StartupAudiobookResolver({
-    required UserSettingsRepository settingsRepository,
-    required AudiobookRepository audiobookRepository,
-    required AudiobookAvailabilityChecker availabilityChecker,
-  }) : _settingsRepository = settingsRepository,
-       _audiobookRepository = audiobookRepository,
-       _availabilityChecker = availabilityChecker;
+    required this._settingsRepository,
+    required this._audiobookRepository,
+    required this._availabilityChecker,
+  });
 
   Future<StartupAudiobookResolution> resolve(UserSettings settings) async {
     if (!settings.restoreLastAudiobookOnLaunch) {

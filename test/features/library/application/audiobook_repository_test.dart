@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:raven_player/features/library/application/audiobook_repository.dart';
@@ -153,49 +154,43 @@ void main() {
       },
     );
 
-    test(
-      'mergeScanResults retries metadata when first chapter changes and book has no metadata',
-      () async {
-        final existing = _book(
-          id: 'book-1',
-          isMetadataScanned: true,
-          chapters: [_chapter(name: 'Old First', uri: 'old-first')],
-        );
-        final scanned = _book(
-          id: 'book-1',
-          chapters: [_chapter(name: 'New First', uri: 'new-first')],
-        );
+    test('mergeScanResults retries metadata when first chapter changes and book has no metadata', () async {
+      final existing = _book(
+        id: 'book-1',
+        isMetadataScanned: true,
+        chapters: [_chapter(name: 'Old First', uri: 'old-first')],
+      );
+      final scanned = _book(
+        id: 'book-1',
+        chapters: [_chapter(name: 'New First', uri: 'new-first')],
+      );
 
-        await repo.save(existing);
-        await repo.mergeScanResults([scanned]);
+      await repo.save(existing);
+      await repo.mergeScanResults([scanned]);
 
-        final stored = (await repo.getById('book-1'))!;
-        expect(stored.isMetadataScanned, isFalse);
-      },
-    );
+      final stored = (await repo.getById('book-1'))!;
+      expect(stored.isMetadataScanned, isFalse);
+    });
 
-    test(
-      'mergeScanResults keeps metadata scan result when first chapter changes but metadata exists',
-      () async {
-        final existing = _book(
-          id: 'book-1',
-          author: 'Existing Author',
-          isMetadataScanned: true,
-          chapters: [_chapter(name: 'Old First', uri: 'old-first')],
-        );
-        final scanned = _book(
-          id: 'book-1',
-          chapters: [_chapter(name: 'New First', uri: 'new-first')],
-        );
+    test('mergeScanResults keeps metadata scan result when first chapter changes but metadata exists', () async {
+      final existing = _book(
+        id: 'book-1',
+        author: 'Existing Author',
+        isMetadataScanned: true,
+        chapters: [_chapter(name: 'Old First', uri: 'old-first')],
+      );
+      final scanned = _book(
+        id: 'book-1',
+        chapters: [_chapter(name: 'New First', uri: 'new-first')],
+      );
 
-        await repo.save(existing);
-        await repo.mergeScanResults([scanned]);
+      await repo.save(existing);
+      await repo.mergeScanResults([scanned]);
 
-        final stored = (await repo.getById('book-1'))!;
-        expect(stored.author, 'Existing Author');
-        expect(stored.isMetadataScanned, isTrue);
-      },
-    );
+      final stored = (await repo.getById('book-1'))!;
+      expect(stored.author, 'Existing Author');
+      expect(stored.isMetadataScanned, isTrue);
+    });
 
     test(
       'mergeScanResults deletes books missing from the latest scan',

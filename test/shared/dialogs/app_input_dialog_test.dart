@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:raven_player/l10n/app_localizations.dart';
 import 'package:raven_player/shared/dialogs/app_input_dialog.dart';
 

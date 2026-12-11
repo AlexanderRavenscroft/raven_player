@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:raven_player/core/theme/app_icons.dart';
 import 'package:raven_player/core/theme/app_spacing.dart';
 import 'package:raven_player/l10n/app_localizations_x.dart';
@@ -58,9 +58,8 @@ class AppConfirmDialog extends StatelessWidget {
           Flexible(
             child: Text(
               title,
-              style: Theme.of(
-                context,
-              ).textTheme.titleMedium!.copyWith(color: accentColor),
+              style: Theme.of(context).textTheme.titleMedium!
+                  .copyWith(color: accentColor),
               textAlign: TextAlign.center,
             ),
           ),

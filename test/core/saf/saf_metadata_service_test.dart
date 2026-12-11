@@ -32,26 +32,29 @@ void main() {
     expect(metadata.coverBytes, isNull);
   });
 
-  test('propagates native metadata failures instead of returning null', () async {
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(channel, (call) async {
-          throw PlatformException(
-            code: 'METADATA_ERROR',
-            message: 'Unreadable file',
-          );
-        });
+  test(
+    'propagates native metadata failures instead of returning null',
+    () async {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+            throw PlatformException(
+              code: 'METADATA_ERROR',
+              message: 'Unreadable file',
+            );
+          });
 
-    await expectLater(
-      SafMetadataService().getMetadata('chapter-uri'),
-      throwsA(
-        isA<PlatformException>().having(
-          (error) => error.code,
-          'code',
-          'METADATA_ERROR',
+      await expectLater(
+        SafMetadataService().getMetadata('chapter-uri'),
+        throwsA(
+          isA<PlatformException>().having(
+            (error) => error.code,
+            'code',
+            'METADATA_ERROR',
+          ),
         ),
-      ),
-    );
-  });
+      );
+    },
+  );
 
   test('rejects a null native metadata response', () async {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -69,24 +72,27 @@ void main() {
     );
   });
 
-  test('propagates native duration failures instead of returning null', () async {
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(channel, (call) async {
-          throw PlatformException(
-            code: 'DURATION_ERROR',
-            message: 'Unreadable file',
-          );
-        });
+  test(
+    'propagates native duration failures instead of returning null',
+    () async {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+            throw PlatformException(
+              code: 'DURATION_ERROR',
+              message: 'Unreadable file',
+            );
+          });
 
-    await expectLater(
-      SafMetadataService().getDurationMs('chapter-uri'),
-      throwsA(
-        isA<PlatformException>().having(
-          (error) => error.code,
-          'code',
-          'DURATION_ERROR',
+      await expectLater(
+        SafMetadataService().getDurationMs('chapter-uri'),
+        throwsA(
+          isA<PlatformException>().having(
+            (error) => error.code,
+            'code',
+            'DURATION_ERROR',
+          ),
         ),
-      ),
-    );
-  });
+      );
+    },
+  );
 }

@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
-import 'package:skeletonizer/skeletonizer.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:raven_player/core/theme/app_spacing.dart';
 import 'package:raven_player/features/library/application/library_filter.dart';
 import 'package:raven_player/features/library/application/library_notifier.dart';
@@ -10,6 +9,7 @@ import 'package:raven_player/features/library/presentation/library_filter_toggle
 import 'package:raven_player/features/library/presentation/library_tile.dart';
 import 'package:raven_player/l10n/app_localizations_x.dart';
 import 'package:raven_player/models/audiobook.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class LibraryPage extends ConsumerWidget {
   static final List<Audiobook> _skeletonBooks = List.unmodifiable(

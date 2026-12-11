@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DialogActionButton extends StatelessWidget {
   final String text;
@@ -39,10 +39,8 @@ class DialogActionButton extends StatelessWidget {
       onPressed: onPressed,
       child: Text(
         text,
-        style: Theme.of(context).textTheme.labelLarge!.copyWith(
-          color: effectiveForegroundColor,
-          fontWeight: fontWeight,
-        ),
+        style: Theme.of(context).textTheme.labelLarge!
+            .copyWith(color: effectiveForegroundColor, fontWeight: fontWeight),
         textAlign: TextAlign.center,
       ),
     );

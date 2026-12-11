@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:raven_player/l10n/app_localizations_x.dart';
 import 'package:raven_player/shared/dialogs/dialog_action_button.dart';
 
@@ -48,9 +48,8 @@ class _AppInputDialogState extends State<AppInputDialog> {
       content: TextSelectionTheme(
         data: TextSelectionTheme.of(context).copyWith(
           selectionHandleColor: Colors.transparent,
-          selectionColor: Theme.of(
-            context,
-          ).colorScheme.secondary.withValues(alpha: 0.20),
+          selectionColor: Theme.of(context).colorScheme.secondary
+              .withValues(alpha: 0.20),
           cursorColor: Theme.of(context).colorScheme.onSurface,
         ),
         child: SizedBox(

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:hive_ce/hive.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:raven_player/core/localization/app_languages.dart';
 
 part 'user_settings.g.dart';

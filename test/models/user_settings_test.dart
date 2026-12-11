@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:raven_player/core/localization/app_languages.dart';
 import 'package:raven_player/models/user_settings.dart';
 
@@ -55,9 +55,7 @@ void main() {
     test('sets and explicitly clears the last opened audiobook id', () {
       const settings = UserSettings();
 
-      final withAudiobook = settings.copyWith(
-        lastOpenedAudiobookId: 'book-1',
-      );
+      final withAudiobook = settings.copyWith(lastOpenedAudiobookId: 'book-1');
       final cleared = withAudiobook.copyWith(lastOpenedAudiobookId: null);
 
       expect(withAudiobook.lastOpenedAudiobookId, 'book-1');

@@ -1,14 +1,15 @@
 import 'dart:math' as math;
+
 import 'package:audio_video_progress_bar/audio_video_progress_bar.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:raven_player/features/player/application/player_notifier.dart';
 import 'package:raven_player/features/player/application/raven_audio_handler.dart';
 import 'package:raven_player/features/player/application/sleep_timer_notifier.dart';
 import 'package:raven_player/features/settings/application/settings_notifier.dart';
 import 'package:raven_player/l10n/app_localizations_x.dart';
-import 'package:raven_player/shared/loading/app_linear_progress_indicator.dart';
 import 'package:raven_player/shared/feedback/app_snack_bar.dart';
+import 'package:raven_player/shared/loading/app_linear_progress_indicator.dart';
 
 class PlayProgressBar extends ConsumerWidget {
   static const double _progressBarHeightRatio = 0.05;

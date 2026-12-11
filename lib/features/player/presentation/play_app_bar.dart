@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:raven_player/core/theme/app_icons.dart';
 import 'package:raven_player/features/player/presentation/audiobook_title_display.dart';
 import 'package:raven_player/features/settings/presentation/settings_page.dart';

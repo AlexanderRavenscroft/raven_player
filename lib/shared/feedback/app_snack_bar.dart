@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:raven_player/core/theme/app_icons.dart';
 import 'package:raven_player/core/theme/app_spacing.dart';
 
@@ -62,9 +62,8 @@ abstract final class AppSnackBar {
           Expanded(
             child: Text(
               message,
-              style: Theme.of(
-                context,
-              ).textTheme.labelLarge!.copyWith(color: style.foregroundColor),
+              style: Theme.of(context).textTheme.labelLarge!
+                  .copyWith(color: style.foregroundColor),
               maxLines: 4,
               overflow: TextOverflow.ellipsis,
             ),

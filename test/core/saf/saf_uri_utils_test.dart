@@ -6,8 +6,7 @@ void main() {
 
   group('isSafDocumentInTree', () {
     test('accepts a document created from the same SAF tree', () {
-      const treeUri =
-          'content://$authority/tree/primary%3AAudiobooks';
+      const treeUri = 'content://$authority/tree/primary%3AAudiobooks';
       const documentUri =
           'content://$authority/tree/primary%3AAudiobooks/'
           'document/primary%3AAudiobooks%2FBook';
@@ -31,8 +30,7 @@ void main() {
     });
 
     test('rejects a matching tree id from another provider', () {
-      const treeUri =
-          'content://$authority/tree/primary%3AAudiobooks';
+      const treeUri = 'content://$authority/tree/primary%3AAudiobooks';
       const documentUri =
           'content://other.provider/tree/primary%3AAudiobooks/'
           'document/primary%3AAudiobooks%2FBook';

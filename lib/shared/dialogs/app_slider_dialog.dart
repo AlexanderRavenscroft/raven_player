@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:raven_player/l10n/app_localizations_x.dart';
 import 'package:raven_player/shared/dialogs/dialog_action_button.dart';
 
@@ -45,9 +45,8 @@ class _AppSliderDialogState extends State<AppSliderDialog> {
       scrollable: false,
       title: Text(
         widget.title,
-        style: Theme.of(context).textTheme.titleMedium!.copyWith(
-          color: Theme.of(context).colorScheme.onSurface,
-        ),
+        style: Theme.of(context).textTheme.titleMedium!
+            .copyWith(color: Theme.of(context).colorScheme.onSurface),
         textAlign: TextAlign.center,
       ),
       content: Column(

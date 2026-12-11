@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:raven_player/core/localization/app_languages.dart';
 import 'package:raven_player/features/settings/application/settings_notifier.dart';
 import 'package:raven_player/features/settings/application/settings_repository.dart';
@@ -39,9 +39,7 @@ void main() {
       final repo = FakeUserSettingsRepository();
       final container = _container(
         repo,
-        initialSettings: const UserSettings(
-          lastOpenedAudiobookId: 'book-1',
-        ),
+        initialSettings: const UserSettings(lastOpenedAudiobookId: 'book-1'),
       );
       addTearDown(container.dispose);
       pickedTreeUri = 'content://new-folder';
@@ -60,23 +58,20 @@ void main() {
       expect(repo.saved!.lastOpenedAudiobookId, isNull);
     });
 
-    test(
-      'updateHomeFolderUri returns false and does not save when picker is cancelled',
-      () async {
-        final repo = FakeUserSettingsRepository();
-        final container = _container(repo);
-        addTearDown(container.dispose);
-        pickedTreeUri = null;
+    test('updateHomeFolderUri returns false and does not save when picker is cancelled', () async {
+      final repo = FakeUserSettingsRepository();
+      final container = _container(repo);
+      addTearDown(container.dispose);
+      pickedTreeUri = null;
 
-        final changed = await container
-            .read(settingsProvider.notifier)
-            .updateHomeFolderUri();
+      final changed = await container
+          .read(settingsProvider.notifier)
+          .updateHomeFolderUri();
 
-        expect(changed, isFalse);
-        expect(container.read(settingsProvider).homeFolderUri, isNull);
-        expect(repo.saved, isNull);
-      },
-    );
+      expect(changed, isFalse);
+      expect(container.read(settingsProvider).homeFolderUri, isNull);
+      expect(repo.saved, isNull);
+    });
 
     test(
       'updateHomeFolderUri returns false and does not save same folder uri',
@@ -166,35 +161,36 @@ void main() {
       expect(repo.saved!.restoreLastAudiobookOnLaunch, isFalse);
     });
 
-    test('remembers the latest audiobook while restoration is disabled', () async {
-      final repo = FakeUserSettingsRepository();
-      final container = _container(
-        repo,
-        initialSettings: const UserSettings(
-          restoreLastAudiobookOnLaunch: false,
-        ),
-      );
-      addTearDown(container.dispose);
+    test(
+      'remembers the latest audiobook while restoration is disabled',
+      () async {
+        final repo = FakeUserSettingsRepository();
+        final container = _container(
+          repo,
+          initialSettings: const UserSettings(
+            restoreLastAudiobookOnLaunch: false,
+          ),
+        );
+        addTearDown(container.dispose);
 
-      await container
-          .read(settingsProvider.notifier)
-          .setLastOpenedAudiobookId('book-1');
+        await container
+            .read(settingsProvider.notifier)
+            .setLastOpenedAudiobookId('book-1');
 
-      expect(
-        container.read(settingsProvider).lastOpenedAudiobookId,
-        'book-1',
-      );
-      expect(repo.saved!.lastOpenedAudiobookId, 'book-1');
-      expect(repo.saved!.restoreLastAudiobookOnLaunch, isFalse);
-    });
+        expect(
+          container.read(settingsProvider).lastOpenedAudiobookId,
+          'book-1',
+        );
+        expect(repo.saved!.lastOpenedAudiobookId, 'book-1');
+        expect(repo.saved!.restoreLastAudiobookOnLaunch, isFalse);
+      },
+    );
 
     test('clears the last opened audiobook id and persists it', () async {
       final repo = FakeUserSettingsRepository();
       final container = _container(
         repo,
-        initialSettings: const UserSettings(
-          lastOpenedAudiobookId: 'book-1',
-        ),
+        initialSettings: const UserSettings(lastOpenedAudiobookId: 'book-1'),
       );
       addTearDown(container.dispose);
 

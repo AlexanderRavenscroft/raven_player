@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:raven_player/core/theme/app_spacing.dart';
-import 'package:raven_player/features/settings/application/settings_notifier.dart';
-import 'package:raven_player/l10n/app_localizations_x.dart';
 import 'package:raven_player/features/onboarding/presentation/onboarding_elevated_button.dart';
 import 'package:raven_player/features/onboarding/presentation/onboarding_lottie_animation.dart';
+import 'package:raven_player/features/settings/application/settings_notifier.dart';
+import 'package:raven_player/l10n/app_localizations_x.dart';
 
 class OnboardingPage extends ConsumerWidget {
   static const _lottieFile = 'assets/animations/search_files.json';
@@ -52,9 +52,8 @@ class OnboardingPage extends ConsumerWidget {
                 Text(
                   l10n.onboardingFooter,
                   style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                    color: Theme.of(
-                      context,
-                    ).colorScheme.onSurface.withAlpha(180),
+                    color: Theme.of(context).colorScheme.onSurface
+                        .withAlpha(180),
                   ),
                   textAlign: TextAlign.center,
                 ),

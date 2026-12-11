@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:raven_player/core/docs/app_docs.dart';
 import 'package:raven_player/core/localization/app_languages.dart';
 import 'package:raven_player/core/saf/saf_uri_formatter.dart';

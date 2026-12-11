@@ -106,10 +106,7 @@ void main() {
       final resolver = _resolver(
         settingsRepository,
         FakeAudiobookRepository(
-          _book(
-            id: _otherBookUri,
-            folderUri: _otherBookUri,
-          ),
+          _book(id: _otherBookUri, folderUri: _otherBookUri),
         ),
         FakeAudiobookAvailabilityChecker(),
       );
@@ -121,30 +118,32 @@ void main() {
       _expectCleared(result, settingsRepository);
     });
 
-    test('rejects an audiobook from a tree with a matching text prefix', () async {
-      const selectedHome =
-          'content://$_authority/tree/primary%3AAudio';
-      const similarBookUri =
-          'content://$_authority/tree/primary%3AAudiobooks/'
-          'document/primary%3AAudiobooks%2FBook';
-      final settingsRepository = FakeUserSettingsRepository();
-      final resolver = _resolver(
-        settingsRepository,
-        FakeAudiobookRepository(
-          _book(id: similarBookUri, folderUri: similarBookUri),
-        ),
-        FakeAudiobookAvailabilityChecker(),
-      );
+    test(
+      'rejects an audiobook from a tree with a matching text prefix',
+      () async {
+        const selectedHome = 'content://$_authority/tree/primary%3AAudio';
+        const similarBookUri =
+            'content://$_authority/tree/primary%3AAudiobooks/'
+            'document/primary%3AAudiobooks%2FBook';
+        final settingsRepository = FakeUserSettingsRepository();
+        final resolver = _resolver(
+          settingsRepository,
+          FakeAudiobookRepository(
+            _book(id: similarBookUri, folderUri: similarBookUri),
+          ),
+          FakeAudiobookAvailabilityChecker(),
+        );
 
-      final result = await resolver.resolve(
-        const UserSettings(
-          homeFolderUri: selectedHome,
-          lastOpenedAudiobookId: similarBookUri,
-        ),
-      );
+        final result = await resolver.resolve(
+          const UserSettings(
+            homeFolderUri: selectedHome,
+            lastOpenedAudiobookId: similarBookUri,
+          ),
+        );
 
-      _expectCleared(result, settingsRepository);
-    });
+        _expectCleared(result, settingsRepository);
+      },
+    );
 
     test('clears an audiobook that is no longer available', () async {
       final settingsRepository = FakeUserSettingsRepository();
@@ -179,9 +178,7 @@ StartupAudiobookResolver _resolver(
   );
 }
 
-UserSettings _settings({
-  String lastOpenedAudiobookId = _bookUri,
-}) {
+UserSettings _settings({String lastOpenedAudiobookId = _bookUri}) {
   return UserSettings(
     homeFolderUri: _homeUri,
     lastOpenedAudiobookId: lastOpenedAudiobookId,
@@ -191,9 +188,7 @@ UserSettings _settings({
 Audiobook _book({
   String id = _bookUri,
   String folderUri = _bookUri,
-  List<Chapter> chapters = const [
-    Chapter(name: 'Chapter 1', uri: _chapterUri),
-  ],
+  List<Chapter> chapters = const [Chapter(name: 'Chapter 1', uri: _chapterUri)],
 }) {
   return Audiobook(
     id: id,

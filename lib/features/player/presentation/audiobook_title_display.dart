@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:marquee/marquee.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AudiobookTitleDisplay extends StatelessWidget {
   static const _titleSpeed = 30.0;

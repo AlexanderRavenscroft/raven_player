@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:raven_player/core/feedback/app_issue_provider.dart';
 import 'package:raven_player/core/localization/app_languages.dart';
 import 'package:raven_player/core/theme/app_theme.dart';
@@ -10,6 +10,7 @@ import 'package:raven_player/features/settings/application/settings_notifier.dar
 import 'package:raven_player/l10n/app_localizations.dart';
 import 'package:raven_player/models/audiobook.dart';
 import 'package:raven_player/shared/feedback/app_issue_feedback_listener.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class RavenPlayerApp extends ConsumerStatefulWidget {
   static const _restoredPlayerRoute = '/player';
@@ -60,14 +61,22 @@ class _RavenPlayerAppState extends ConsumerState<RavenPlayerApp> {
       title: 'Raven Player',
       locale: Locale(AppLanguages.sanitize(languageCode)),
       supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
       themeMode: themeMode,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       builder: (context, child) {
-        return AppIssueFeedbackListener(
-          initialIssue: widget.initialIssue,
-          child: child ?? const SizedBox.shrink(),
+        return SkeletonizerConfig(
+          data: SkeletonizerConfigData(
+            brightness: Theme.of(context).brightness,
+          ),
+          child: AppIssueFeedbackListener(
+            initialIssue: widget.initialIssue,
+            child: child ?? const SizedBox.shrink(),
+          ),
         );
       },
       initialRoute: RavenPlayerApp.initialRouteName(widget.initialAudiobook),
@@ -80,3 +89,5 @@ class _RavenPlayerAppState extends ConsumerState<RavenPlayerApp> {
     );
   }
 }
+
+//TODO: Fix the skeletonizer light mode UI

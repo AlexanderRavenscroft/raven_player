@@ -30,28 +30,31 @@ void main() {
     expect(repo.saved.single.chapters.single.durationMs, isNull);
   });
 
-  test('keeps an unavailable duration unresolved instead of storing zero', () async {
-    const book = Audiobook(
-      id: 'book-1',
-      title: 'Book',
-      folderUri: 'folder-uri',
-      chapters: [Chapter(name: 'Chapter 1', uri: 'chapter-uri')],
-    );
-    final repo = FakeAudiobookRepository(book);
-    final metadata = FakeSafMetadataService(
-      responses: const {'chapter-uri': null},
-    );
-    final container = _container(repo, metadata);
-    addTearDown(container.dispose);
+  test(
+    'keeps an unavailable duration unresolved instead of storing zero',
+    () async {
+      const book = Audiobook(
+        id: 'book-1',
+        title: 'Book',
+        folderUri: 'folder-uri',
+        chapters: [Chapter(name: 'Chapter 1', uri: 'chapter-uri')],
+      );
+      final repo = FakeAudiobookRepository(book);
+      final metadata = FakeSafMetadataService(
+        responses: const {'chapter-uri': null},
+      );
+      final container = _container(repo, metadata);
+      addTearDown(container.dispose);
 
-    final result = await container.read(
-      chapterInitializationProvider(book.id).future,
-    );
+      final result = await container.read(
+        chapterInitializationProvider(book.id).future,
+      );
 
-    expect(result.chapters.single.durationMs, isNull);
-    expect(result.totalDurationMs, isNull);
-    expect(repo.saved.single.chapters.single.durationMs, isNull);
-  });
+      expect(result.chapters.single.durationMs, isNull);
+      expect(result.totalDurationMs, isNull);
+      expect(repo.saved.single.chapters.single.durationMs, isNull);
+    },
+  );
 
   test('calculates the total only after every duration is resolved', () async {
     const book = Audiobook(

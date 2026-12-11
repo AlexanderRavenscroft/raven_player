@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:raven_player/core/saf/saf_metadata_service.dart';
@@ -61,40 +62,43 @@ void main() {
       expect(repo.saved.single.isMetadataScanned, isTrue);
     });
 
-    test('leaves failed metadata retryable and continues with later books', () async {
-      final repo = FakeAudiobookRepository();
-      final metadata = FakeSafMetadataService(
-        failingUris: {'failed-chapter'},
-        responses: {
-          'good-chapter': const SafAudioMetadata(artist: 'Author Name'),
-        },
-      );
-      final enricher = AudiobookEnricher(repo, metadata);
+    test(
+      'leaves failed metadata retryable and continues with later books',
+      () async {
+        final repo = FakeAudiobookRepository();
+        final metadata = FakeSafMetadataService(
+          failingUris: {'failed-chapter'},
+          responses: {
+            'good-chapter': const SafAudioMetadata(artist: 'Author Name'),
+          },
+        );
+        final enricher = AudiobookEnricher(repo, metadata);
 
-      const failedBook = Audiobook(
-        id: 'failed-book',
-        title: 'Failed Book',
-        folderUri: 'failed-folder',
-        chapters: [Chapter(name: 'Chapter 1', uri: 'failed-chapter')],
-      );
-      const goodBook = Audiobook(
-        id: 'good-book',
-        title: 'Good Book',
-        folderUri: 'good-folder',
-        chapters: [Chapter(name: 'Chapter 1', uri: 'good-chapter')],
-      );
-      repo.seed(failedBook);
-      repo.seed(goodBook);
+        const failedBook = Audiobook(
+          id: 'failed-book',
+          title: 'Failed Book',
+          folderUri: 'failed-folder',
+          chapters: [Chapter(name: 'Chapter 1', uri: 'failed-chapter')],
+        );
+        const goodBook = Audiobook(
+          id: 'good-book',
+          title: 'Good Book',
+          folderUri: 'good-folder',
+          chapters: [Chapter(name: 'Chapter 1', uri: 'good-chapter')],
+        );
+        repo.seed(failedBook);
+        repo.seed(goodBook);
 
-      await enricher.enrichAll([failedBook, goodBook]);
+        await enricher.enrichAll([failedBook, goodBook]);
 
-      expect(metadata.requestedUris, ['failed-chapter', 'good-chapter']);
-      expect(repo.saved, hasLength(1));
-      expect(repo.saved.single.id, 'good-book');
-      expect(repo.saved.single.author, 'Author Name');
-      expect(repo.saved.single.isMetadataScanned, isTrue);
-      expect(failedBook.needsMetadataScan, isTrue);
-    });
+        expect(metadata.requestedUris, ['failed-chapter', 'good-chapter']);
+        expect(repo.saved, hasLength(1));
+        expect(repo.saved.single.id, 'good-book');
+        expect(repo.saved.single.author, 'Author Name');
+        expect(repo.saved.single.isMetadataScanned, isTrue);
+        expect(failedBook.needsMetadataScan, isTrue);
+      },
+    );
 
     test(
       'saves author and embedded cover without leaking book id into filename',

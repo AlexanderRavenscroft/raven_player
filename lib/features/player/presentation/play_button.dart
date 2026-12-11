@@ -1,7 +1,8 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:raven_player/core/theme/app_icons.dart';
 import 'package:raven_player/core/theme/app_spacing.dart';
 import 'package:raven_player/features/player/application/raven_audio_handler.dart';
@@ -79,9 +80,9 @@ class _PlayButtonState extends ConsumerState<PlayButton> {
           padding: const EdgeInsets.all(AppSpacing.lg),
           backgroundColor: Theme.of(context).colorScheme.primary,
           foregroundColor: Theme.of(context).colorScheme.onPrimary,
-          disabledBackgroundColor: Theme.of(
-            context,
-          ).colorScheme.surfaceContainer,
+          disabledBackgroundColor: Theme.of(context)
+              .colorScheme
+              .surfaceContainer,
           disabledForegroundColor: Theme.of(context).colorScheme.onSurface,
           elevation: 8,
           shadowColor: Theme.of(context).colorScheme.surfaceContainer,
