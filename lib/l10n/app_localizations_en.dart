@@ -202,10 +202,32 @@ class AppLocalizationsEn extends AppLocalizations {
       'App information, support, and developer details.';
 
   @override
-  String get settingsLegalTitle => 'Legal';
+  String get settingsLegalTitle => 'Privacy & terms';
 
   @override
-  String get settingsLegalDescription => 'Licenses and notices.';
+  String get settingsLegalDescription => 'Data handling and terms of use.';
+
+  @override
+  String get settingsOpenSourceLicensesTitle => 'Open-source licenses';
+
+  @override
+  String get settingsOpenSourceLicensesDescription =>
+      'License terms for bundled software.';
+
+  @override
+  String get licensesSearchLabel => 'Search packages';
+
+  @override
+  String get licensesNoResults => 'No matching packages.';
+
+  @override
+  String get licensesEmpty => 'No licenses available.';
+
+  @override
+  String get licensesLoadError => 'Could not load the license.';
+
+  @override
+  String get licensesTextLabel => 'License text';
 
   @override
   String get settingsAppVersionTitle => 'App version';

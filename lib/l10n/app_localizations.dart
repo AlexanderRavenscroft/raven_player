@@ -437,17 +437,59 @@ abstract class AppLocalizations {
   /// **'App information, support, and developer details.'**
   String get settingsAboutDescription;
 
-  /// Settings row and dialog title for legal information.
+  /// Settings row and dialog title for the privacy policy and terms of use.
   ///
   /// In en, this message translates to:
-  /// **'Legal'**
+  /// **'Privacy & terms'**
   String get settingsLegalTitle;
 
-  /// Settings row description for legal information.
+  /// Settings row description for the privacy policy and terms of use.
   ///
   /// In en, this message translates to:
-  /// **'Licenses and notices.'**
+  /// **'Data handling and terms of use.'**
   String get settingsLegalDescription;
+
+  /// Settings row and page title for bundled software notices.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source licenses'**
+  String get settingsOpenSourceLicensesTitle;
+
+  /// No description provided for @settingsOpenSourceLicensesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'License terms for bundled software.'**
+  String get settingsOpenSourceLicensesDescription;
+
+  /// Accessibility label for the icon-only license search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Search packages'**
+  String get licensesSearchLabel;
+
+  /// No description provided for @licensesNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching packages.'**
+  String get licensesNoResults;
+
+  /// No description provided for @licensesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No licenses available.'**
+  String get licensesEmpty;
+
+  /// No description provided for @licensesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the license.'**
+  String get licensesLoadError;
+
+  /// No description provided for @licensesTextLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'License text'**
+  String get licensesTextLabel;
 
   /// Settings row title for app version information.
   ///

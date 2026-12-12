@@ -203,10 +203,33 @@ class AppLocalizationsPl extends AppLocalizations {
       'Informacje o aplikacji, wsparciu i twórcy';
 
   @override
-  String get settingsLegalTitle => 'Informacje prawne';
+  String get settingsLegalTitle => 'Prywatność i warunki';
 
   @override
-  String get settingsLegalDescription => 'Licencje i noty prawne.';
+  String get settingsLegalDescription =>
+      'Zasady przetwarzania danych i korzystania z aplikacji.';
+
+  @override
+  String get settingsOpenSourceLicensesTitle => 'Licencje open source';
+
+  @override
+  String get settingsOpenSourceLicensesDescription =>
+      'Warunki licencji dołączonego oprogramowania.';
+
+  @override
+  String get licensesSearchLabel => 'Szukaj pakietów';
+
+  @override
+  String get licensesNoResults => 'Brak pasujących pakietów.';
+
+  @override
+  String get licensesEmpty => 'Brak dostępnych licencji.';
+
+  @override
+  String get licensesLoadError => 'Nie udało się wczytać licencji.';
+
+  @override
+  String get licensesTextLabel => 'Treść licencji';
 
   @override
   String get settingsAppVersionTitle => 'Wersja aplikacji';

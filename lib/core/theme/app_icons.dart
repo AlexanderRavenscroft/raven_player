@@ -28,6 +28,8 @@ abstract final class AppIcons {
   static const IconData aboutDocument = Symbols.description_rounded;
   static const IconData legal = Symbols.gavel_rounded;
   static const IconData legalDocument = Symbols.description_rounded;
+  static const IconData openSourceLicenses = Symbols.license_rounded;
+  static const IconData search = Symbols.search_rounded;
   static const IconData appVersion = Symbols.mobile_friendly_rounded;
 
   // Player

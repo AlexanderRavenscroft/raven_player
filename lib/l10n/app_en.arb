@@ -246,14 +246,27 @@
   "@settingsAboutDescription": {
     "description": "Settings row description for about app information."
   },
-  "settingsLegalTitle": "Legal",
+  "settingsLegalTitle": "Privacy & terms",
   "@settingsLegalTitle": {
-    "description": "Settings row and dialog title for legal information."
+    "description": "Settings row and dialog title for the privacy policy and terms of use."
   },
-  "settingsLegalDescription": "Licenses and notices.",
+  "settingsLegalDescription": "Data handling and terms of use.",
   "@settingsLegalDescription": {
-    "description": "Settings row description for legal information."
+    "description": "Settings row description for the privacy policy and terms of use."
   },
+  "settingsOpenSourceLicensesTitle": "Open-source licenses",
+  "@settingsOpenSourceLicensesTitle": {
+    "description": "Settings row and page title for bundled software notices."
+  },
+  "settingsOpenSourceLicensesDescription": "License terms for bundled software.",
+  "licensesSearchLabel": "Search packages",
+  "@licensesSearchLabel": {
+    "description": "Accessibility label for the icon-only license search field."
+  },
+  "licensesNoResults": "No matching packages.",
+  "licensesEmpty": "No licenses available.",
+  "licensesLoadError": "Could not load the license.",
+  "licensesTextLabel": "License text",
   "settingsAppVersionTitle": "App version",
   "@settingsAppVersionTitle": {
     "description": "Settings row title for app version information."

@@ -7,6 +7,7 @@ import 'package:raven_player/core/theme/app_icons.dart';
 import 'package:raven_player/features/player/application/player_notifier.dart';
 import 'package:raven_player/features/player/application/raven_audio_handler.dart';
 import 'package:raven_player/features/settings/application/settings_notifier.dart';
+import 'package:raven_player/features/settings/presentation/licenses_page.dart';
 import 'package:raven_player/features/settings/presentation/select_language_page.dart';
 import 'package:raven_player/features/settings/presentation/settings_app_bar.dart';
 import 'package:raven_player/features/settings/presentation/settings_button.dart';
@@ -267,6 +268,18 @@ class SettingsPage extends ConsumerWidget {
                   icon: AppIcons.legal,
                   title: l10n.settingsLegalTitle,
                   file: TextFiles.legal,
+                ),
+              ),
+            ),
+            SettingsTile(
+              title: l10n.settingsOpenSourceLicensesTitle,
+              description: l10n.settingsOpenSourceLicensesDescription,
+              icon: AppIcons.openSourceLicenses,
+              trailing: SettingsButton(
+                icon: AppIcons.chevronRight,
+                tooltip: l10n.settingsOpenSourceLicensesTitle,
+                onPressed: () => Navigator.of(context).push<void>(
+                  MaterialPageRoute<void>(builder: (_) => const LicensesPage()),
                 ),
               ),
             ),
