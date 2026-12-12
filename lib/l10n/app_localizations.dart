@@ -359,6 +359,12 @@ abstract class AppLocalizations {
   /// **'Language'**
   String get settingsLanguageTitle;
 
+  /// Heading above the app language options.
+  ///
+  /// In en, this message translates to:
+  /// **'Select language'**
+  String get selectLanguageHeading;
+
   /// Settings row title for showing remaining playback time.
   ///
   /// In en, this message translates to:

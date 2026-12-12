@@ -7,6 +7,7 @@ import 'package:raven_player/core/theme/app_icons.dart';
 import 'package:raven_player/features/player/application/player_notifier.dart';
 import 'package:raven_player/features/player/application/raven_audio_handler.dart';
 import 'package:raven_player/features/settings/application/settings_notifier.dart';
+import 'package:raven_player/features/settings/presentation/select_language_page.dart';
 import 'package:raven_player/features/settings/presentation/settings_app_bar.dart';
 import 'package:raven_player/features/settings/presentation/settings_button.dart';
 import 'package:raven_player/features/settings/presentation/settings_credits.dart';
@@ -211,7 +212,7 @@ class SettingsPage extends ConsumerWidget {
             ),
 
             Consumer(
-              builder: (_, ref, _) {
+              builder: (context, ref, _) {
                 final languageCode = ref.watch(
                   settingsProvider.select((s) => s.languageCode),
                 );
@@ -223,29 +224,16 @@ class SettingsPage extends ConsumerWidget {
                     _ => l10n.languageEnglish,
                   },
                   icon: AppIcons.language,
-                  trailing: SettingsToggleButton<String>(
-                    segments: [
-                      ButtonSegment(
-                        value: AppLanguages.english,
-                        label: Semantics(
-                          label: l10n.languageEnglish,
-                          excludeSemantics: true,
-                          child: const Text('EN'),
+                  trailing: SettingsButton(
+                    icon: AppIcons.chevronRight,
+                    tooltip: l10n.settingsLanguageTitle,
+                    onPressed: () {
+                      Navigator.of(context).push<void>(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const SelectLanguagePage(),
                         ),
-                      ),
-                      ButtonSegment(
-                        value: AppLanguages.polish,
-                        label: Semantics(
-                          label: l10n.languagePolish,
-                          excludeSemantics: true,
-                          child: const Text('PL'),
-                        ),
-                      ),
-                    ],
-                    selected: languageCode,
-                    onChanged: (code) async => await ref
-                        .read(settingsProvider.notifier)
-                        .updateLanguageCode(code),
+                      );
+                    },
                   ),
                 );
               },

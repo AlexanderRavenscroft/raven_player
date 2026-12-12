@@ -5,6 +5,7 @@ abstract final class AppIcons {
   // Navigation
   static const IconData back = Symbols.arrow_back_rounded;
   static const IconData dropdown = Symbols.arrow_drop_down_rounded;
+  static const IconData chevronRight = Symbols.chevron_right_rounded;
 
   // App bars
   static const IconData library = Symbols.library_books_rounded;
@@ -54,6 +55,7 @@ abstract final class AppIcons {
   static const IconData fallbackBook = Symbols.menu_book_rounded;
 
   // Feedback
+  static const IconData check = Symbols.check_rounded;
   static const IconData info = Symbols.info_rounded;
   static const IconData warning = Symbols.warning_rounded;
   static const IconData error = Symbols.error_rounded;

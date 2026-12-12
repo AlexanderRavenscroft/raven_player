@@ -157,6 +157,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLanguageTitle => 'Language';
 
   @override
+  String get selectLanguageHeading => 'Select language';
+
+  @override
   String get settingsShowRemainingTimeTitle => 'Remaining time';
 
   @override

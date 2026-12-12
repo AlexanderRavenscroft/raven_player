@@ -68,6 +68,7 @@
   "settingsThemeDark": "Ciemny",
   "settingsThemeSystem": "Systemowy",
   "settingsLanguageTitle": "Język",
+  "selectLanguageHeading": "Wybierz język",
   "settingsShowRemainingTimeTitle": "Pozostały czas",
   "settingsShowRemainingTimeDescription": "Pokazuj czas do końca rozdziału.",
   "settingsShowBufferedProgressTitle": "Buforowanie",

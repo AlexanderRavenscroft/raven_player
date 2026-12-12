@@ -157,6 +157,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settingsLanguageTitle => 'Język';
 
   @override
+  String get selectLanguageHeading => 'Wybierz język';
+
+  @override
   String get settingsShowRemainingTimeTitle => 'Pozostały czas';
 
   @override

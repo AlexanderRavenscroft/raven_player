@@ -194,6 +194,10 @@
   "@settingsLanguageTitle": {
     "description": "Settings row title for app language selection."
   },
+  "selectLanguageHeading": "Select language",
+  "@selectLanguageHeading": {
+    "description": "Heading above the app language options."
+  },
   "settingsShowRemainingTimeTitle": "Remaining time",
   "@settingsShowRemainingTimeTitle": {
     "description": "Settings row title for showing remaining playback time."
