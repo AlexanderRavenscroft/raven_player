@@ -4,6 +4,7 @@ import 'dart:ui';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:raven_player/core/theme/app_icons.dart';
+import 'package:raven_player/core/theme/app_radius.dart';
 import 'package:raven_player/core/theme/app_spacing.dart';
 import 'package:raven_player/models/audiobook.dart';
 import 'package:raven_player/shared/loading/app_circular_progress_indicator.dart';
@@ -11,7 +12,6 @@ import 'package:skeletonizer/skeletonizer.dart';
 
 class AudiobookCover extends StatelessWidget {
   static const _playerCoverLoadingPadding = 148.0;
-  static const _tileBorderRadius = 12.0;
   final Audiobook book;
   final bool isOnTile;
   final bool showLoadingSkeleton;
@@ -39,7 +39,7 @@ class AudiobookCover extends StatelessWidget {
       cover = DecoratedBox(
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.surfaceContainer,
-          borderRadius: BorderRadius.circular(_tileBorderRadius),
+          borderRadius: BorderRadius.circular(AppRadius.md),
         ),
       );
     } else if (book.coverPath == null) {
@@ -71,7 +71,7 @@ class AudiobookCover extends StatelessWidget {
       width: coverWidth,
       height: coverHeight,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(_tileBorderRadius),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         child: cover,
       ),
     );
@@ -93,7 +93,7 @@ class AudiobookCover extends StatelessWidget {
           replacement: DecoratedBox(
             decoration: BoxDecoration(
               color: colors.onSurfaceVariant,
-              borderRadius: BorderRadius.circular(24),
+              borderRadius: BorderRadius.circular(AppRadius.xxl),
             ),
           ),
           child: Icon(

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:raven_player/core/theme/app_icons.dart';
+import 'package:raven_player/core/theme/app_radius.dart';
 import 'package:raven_player/core/theme/app_spacing.dart';
 import 'package:raven_player/features/player/application/player_notifier.dart';
 import 'package:raven_player/features/player/application/sleep_timer_notifier.dart';
@@ -55,7 +56,7 @@ class ChapterDropdown extends ConsumerWidget {
           overlayColor: isPlayerLockEnabled
               ? const WidgetStatePropertyAll(Colors.transparent)
               : null,
-          borderRadius: const BorderRadius.all(Radius.circular(8)),
+          borderRadius: const BorderRadius.all(Radius.circular(AppRadius.sm)),
           onTap: handleTap,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
@@ -101,7 +102,7 @@ class ChapterDropdown extends ConsumerWidget {
         return AlertDialog(
           backgroundColor: colorScheme.surfaceContainer,
           shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(16)),
+            borderRadius: BorderRadius.all(Radius.circular(AppRadius.lg)),
           ),
           contentPadding: const EdgeInsets.fromLTRB(
             AppSpacing.md,
@@ -230,7 +231,7 @@ class _ChapterListState extends State<_ChapterList> {
             dense: true,
             selected: isCurrentChapter,
             shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.all(Radius.circular(16)),
+              borderRadius: BorderRadius.all(Radius.circular(AppRadius.lg)),
             ),
             title: Text(
               chapters[index].name,

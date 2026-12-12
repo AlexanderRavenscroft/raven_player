@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:raven_player/core/theme/app_radius.dart';
 
 class AppLinearProgressIndicator extends StatelessWidget {
   final double? value;
@@ -18,7 +19,7 @@ class AppLinearProgressIndicator extends StatelessWidget {
       width: width,
       height: height,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(25),
+        borderRadius: BorderRadius.circular(AppRadius.xxl),
         child: LinearProgressIndicator(
           value: value,
           minHeight: height,

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:raven_player/core/theme/app_colors.dart';
+import 'package:raven_player/core/theme/app_radius.dart';
 import 'package:raven_player/core/theme/app_spacing.dart';
 import 'package:raven_player/core/theme/app_typography.dart';
 
@@ -14,7 +15,7 @@ abstract final class AppTheme {
       preferBelow: false,
       decoration: BoxDecoration(
         color: AppColors.lightSurfaceContainer,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(AppRadius.sm),
       ),
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.md,
@@ -49,7 +50,7 @@ abstract final class AppTheme {
       preferBelow: false,
       decoration: BoxDecoration(
         color: AppColors.darkSurfaceContainer,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(AppRadius.sm),
       ),
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.md,

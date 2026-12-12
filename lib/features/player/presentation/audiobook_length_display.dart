@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:raven_player/core/theme/app_radius.dart';
 import 'package:raven_player/core/theme/app_spacing.dart';
 import 'package:raven_player/features/player/application/player_notifier.dart';
 import 'package:raven_player/features/player/application/raven_audio_handler.dart';
@@ -68,7 +69,7 @@ class _ProgressBar extends ConsumerWidget {
       width: MediaQuery.of(context).size.width * 0.92,
       height: MediaQuery.of(context).size.height * 0.02,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(AppRadius.xxl),
         child: LinearProgressIndicator(
           value: progressValue.clamp(0.0, 1.0),
           backgroundColor: Theme.of(context).colorScheme.surfaceContainer,

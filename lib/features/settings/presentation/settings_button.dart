@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:raven_player/core/theme/app_icons.dart' show AppIconSizes;
+import 'package:raven_player/core/theme/app_radius.dart';
 
 class SettingsButton extends StatelessWidget {
   static const _width = 64.0;
@@ -23,7 +24,9 @@ class SettingsButton extends StatelessWidget {
       style: IconButton.styleFrom(
         fixedSize: const Size(_width, _height),
         backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.xl),
+        ),
       ),
       icon: Icon(
         icon,

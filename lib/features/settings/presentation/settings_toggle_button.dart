@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:raven_player/core/theme/app_icons.dart';
+import 'package:raven_player/core/theme/app_radius.dart';
 
 class SettingsToggleButton<T> extends StatelessWidget {
   static const double _maxWidth = 144;
@@ -48,7 +49,9 @@ class SettingsToggleButton<T> extends StatelessWidget {
           }),
           side: const WidgetStatePropertyAll(BorderSide.none),
           shape: WidgetStatePropertyAll(
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(AppRadius.xl),
+            ),
           ),
           iconSize: const WidgetStatePropertyAll(AppIconSizes.small),
         ),

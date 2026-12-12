@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:raven_player/core/theme/app_radius.dart';
 
 class DialogActionButton extends StatelessWidget {
   final String text;
@@ -29,7 +30,7 @@ class DialogActionButton extends StatelessWidget {
             backgroundColor: backgroundColor ?? colorScheme.surfaceContainer,
             fixedSize: fixedSize,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(AppRadius.md),
             ),
           ).copyWith(
             overlayColor: WidgetStateProperty.all(
