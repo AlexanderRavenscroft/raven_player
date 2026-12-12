@@ -74,6 +74,7 @@ flutter:
     - assets/docs/pl/
     - assets/animations/
     - assets/launcher/
+    - assets/fonts/Inter-OFL.txt
 
   fonts:
     - family: Inter

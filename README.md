@@ -108,6 +108,19 @@ After changing localization files (`lib/l10n/*.arb`), regenerate translations:
 flutter gen-l10n
 ```
 
+Activate the license generator once using Flutter's bundled Dart.
+
+```sh
+dart pub global activate dart_pubspec_licenses 3.2.0 --no-executables
+```
+
+After updating dependencies or the Flutter SDK, regenerate `lib/oss_licenses.dart` from the project root.
+
+```sh
+flutter pub get
+dart pub global run dart_pubspec_licenses:generate --split-sdk-licenses
+```
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## Usage
